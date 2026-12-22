@@ -131,7 +131,7 @@ def read_video_info(path):
         sys.exit(f"Could not read the video stream of '{path}'")
     details = video_line.group(1)
     size = re.search(r", (\d{2,5})x(\d{2,5})", details)
-    fps = re.search(r"([\d.]+k?) (?:fps|tbr)", details)
+    fps = re.search(r"([\d.]+k?) tbr", details) or re.search(r"([\d.]+k?) fps", details)
     time_base = re.search(r"([\d.]+k?) tbn", details)
     color = re.search(r"\((tv|pc), ([\w-]+)/([\w-]+)/([\w-]+)", details)
     hours, minutes, seconds = duration.groups()
